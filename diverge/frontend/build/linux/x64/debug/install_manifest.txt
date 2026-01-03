@@ -1,0 +1,14 @@
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/diverge
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/icudtl.dat
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/lib/libflutter_linux_gtk.so
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/lib/libflutter_secure_storage_linux_plugin.so
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/kernel_blob.bin
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/fonts/MaterialIcons-Regular.otf
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/shaders/stretch_effect.frag
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/shaders/ink_sparkle.frag
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/NativeAssetsManifest.json
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/AssetManifest.bin
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/FontManifest.json
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/NOTICES.Z
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/version.json

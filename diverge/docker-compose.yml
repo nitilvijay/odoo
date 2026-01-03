@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DEBUG=1
+      - SECRET_KEY=dev_secret_key_123
+      - DJANGO_ALLOWED_HOSTS=localhost 127.0.0.1 [::1]
+      - SQL_ENGINE=django.db.backends.postgresql
+      - SQL_DATABASE=diverge_db
+      - SQL_USER=diverge_user
+      - SQL_PASSWORD=diverge_pass
+      - SQL_HOST=db
+      - SQL_PORT=5432
+
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=diverge_db
+      - POSTGRES_USER=diverge_user
+      - POSTGRES_PASSWORD=diverge_pass
+
+volumes:
+  postgres_data:

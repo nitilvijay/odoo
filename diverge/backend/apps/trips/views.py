@@ -49,6 +49,39 @@ class TripViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(new_trip)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
+    @action(detail=True, methods=['post'], url_path='add-collaborator')
+    def add_collaborator(self, request, pk=None):
+        trip = self.get_object()
+        # Only owner can add collaborators
+        if trip.owner != request.user:
+            return Response({'detail': 'Only the owner can add collaborators.'}, status=status.HTTP_403_FORBIDDEN)
+            
+        username = request.data.get('username')
+        role = request.data.get('role', 'viewer')
+        
+        from django.contrib.auth import get_user_model
+        from .models import Collaborator
+        User = get_user_model()
+        
+        try:
+            user_to_add = User.objects.get(username=username)
+        except User.DoesNotExist:
+            return Response({'detail': 'User not found.'}, status=status.HTTP_404_NOT_FOUND)
+            
+        if user_to_add == trip.owner:
+             return Response({'detail': 'Owner cannot be a collaborator.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        collaborator, created = Collaborator.objects.get_or_create(
+            trip=trip, user=user_to_add,
+            defaults={'role': role}
+        )
+        
+        if not created:
+            collaborator.role = role
+            collaborator.save()
+            
+        return Response({'status': 'Collaborator added/updated'})
+
 class TripSectionViewSet(viewsets.ModelViewSet):
     queryset = TripSection.objects.all()
     serializer_class = TripSectionSerializer

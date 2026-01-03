@@ -4,6 +4,8 @@ import '../providers/auth_provider.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
 import 'trip_details_screen.dart';
+import 'community_screen.dart';
+import 'admin_analytics_screen.dart';
 
 class TripListScreen extends StatefulWidget {
   const TripListScreen({super.key});
@@ -35,12 +37,45 @@ class _TripListScreenState extends State<TripListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Trips'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () => Provider.of<AuthProvider>(context, listen: false).logout(),
-          ),
-        ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.deepPurple),
+              child: Text('Diverge Menu', style: TextStyle(color: Colors.white, fontSize: 24)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.dashboard),
+              title: const Text('My Trips'),
+              onTap: () { Navigator.pop(context); _refreshTrips(); },
+            ),
+            ListTile(
+              leading: const Icon(Icons.public),
+              title: const Text('Community'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const CommunityScreen()));
+              },
+            ),
+            if (user?.firstName == 'admin') // Simple check for demo, ideally use a flag in User model
+               ListTile(
+                leading: const Icon(Icons.analytics),
+                title: const Text('Analytics'),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminAnalyticsScreen()));
+                },
+              ),
+            const Divider(),
+            ListTile(
+               leading: const Icon(Icons.logout),
+               title: const Text('Logout'),
+               onTap: () => Provider.of<AuthProvider>(context, listen: false).logout(),
+            )
+          ],
+        ),
       ),
       body: Column(
         children: [

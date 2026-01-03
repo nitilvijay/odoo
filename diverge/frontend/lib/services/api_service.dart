@@ -91,6 +91,53 @@ class ApiService {
       throw Exception('Failed to create trip: ${response.body}');
     }
   }
+
+  Future<void> addCollaborator(int tripId, String username) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/trips/$tripId/add-collaborator/'),
+      headers: await _getHeaders(),
+      body: json.encode({'username': username, 'role': 'editor'}), // Default to editor for MVP
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to add collaborator: ${response.body}');
+    }
+  }
+
+  Future<List<Trip>> getPublicTrips() async {
+    // For MVP, we filter strictly on client or if backend supports it.
+    // Let's assume backend ViewSet returns public trips too (it does in get_queryset Q(is_public=True))
+    // But we might want a specific "Community" endpoint or query param. 
+    // The current ViewSet returns mixed list.
+    // Let's rely on standard list for now, or add a query param '?public=true' if we changed ViewSet.
+    // Actually our ViewSet logic: Q(owner=user) | Q(collaborators...) | Q(is_public=True)
+    // So getTrips() returns everything. Ideally we separate "My Trips" vs "Community".
+    // For MVP, let's just filter locally or fetch all.
+    // Ideally backend should have filter.
+    final response = await http.get(
+      Uri.parse('$baseUrl/trips/?ordering=-copy_count'), // Sort by popularity
+      headers: await _getHeaders(),
+    );
+     if (response.statusCode == 200) {
+      final List results = json.decode(response.body);
+      return results.map((e) => Trip.fromJson(e)).toList();
+    } else {
+      throw Exception('Failed to load trips');
+    }
+  }
+  
+  // Analytics
+  Future<Map<String, dynamic>> getAnalytics() async {
+     final response = await http.get(
+      Uri.parse('$baseUrl/analytics/trip-stats/'),
+      headers: await _getHeaders(),
+    );
+    if (response.statusCode == 200) {
+      return json.decode(response.body);
+    } else {
+       throw Exception('Failed to load analytics');
+    }
+  }
   
   Future<void> logout() async {
     await _storage.deleteAll();

@@ -7,8 +7,8 @@
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/packages/flutter_map/lib/assets/flutter_map_logo.png
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/fonts/MaterialIcons-Regular.otf
-/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/shaders/ink_sparkle.frag
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/shaders/stretch_effect.frag
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/shaders/ink_sparkle.frag
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/NativeAssetsManifest.json
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/AssetManifest.bin
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/bundle/data/flutter_assets/FontManifest.json

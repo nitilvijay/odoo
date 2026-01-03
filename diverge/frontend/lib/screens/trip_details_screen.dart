@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../widgets/calendar_view.dart';
 import '../widgets/map_view.dart';
+import 'collaborators_screen.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   final Trip trip;
@@ -33,6 +34,17 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> with SingleTicker
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.trip.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.group_add),
+            onPressed: () {
+               Navigator.push(
+                context, 
+                MaterialPageRoute(builder: (_) => CollaboratorsScreen(trip: widget.trip)),
+              );
+            },
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           tabs: const [

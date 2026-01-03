@@ -18,6 +18,13 @@
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/runner/CMakeFiles/install.dir
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/runner/CMakeFiles/install/local.dir
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/runner/CMakeFiles/install/strip.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/file_selector_linux_plugin.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/edit_cache.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/rebuild_cache.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/list_install_components.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/install.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/install/local.dir
+/home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/file_selector_linux/CMakeFiles/install/strip.dir
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/flutter_secure_storage_linux/CMakeFiles/flutter_secure_storage_linux_plugin.dir
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/flutter_secure_storage_linux/CMakeFiles/edit_cache.dir
 /home/sasvat/odoo/diverge/frontend/build/linux/x64/debug/plugins/flutter_secure_storage_linux/CMakeFiles/rebuild_cache.dir

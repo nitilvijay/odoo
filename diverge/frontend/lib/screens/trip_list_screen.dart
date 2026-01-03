@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
+import 'trip_details_screen.dart';
 
 class TripListScreen extends StatefulWidget {
   const TripListScreen({super.key});
@@ -80,7 +81,12 @@ class _TripListScreenState extends State<TripListScreen> {
                         subtitle: Text('${trip.startDate} - ${trip.endDate} • ${trip.budget} ${trip.currency}'),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () {
-                          // View Details (Phase 4)
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => TripDetailsScreen(trip: trip),
+                            ),
+                          );
                         },
                       ),
                     );
